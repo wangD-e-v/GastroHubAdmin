@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find c:ProjectsGastroHub-Admin -type f -name *api* -o -name *API*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx expo:*)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); [print\\(k,v\\) for k,v in {**d.get\\(''''dependencies'''',{}\\),**d.get\\(''''devDependencies'''',{}\\)}.items\\(\\)]\")",
+      "Bash(npx expo-doctor:*)"
+    ]
+  }
+}

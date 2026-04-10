@@ -1,0 +1,19 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Table images — uploaded by authenticated admin/staff users
+    // Download URLs returned by getDownloadURL() include an access token,
+    // so the React Native app can read them without being signed in.
+    match /tables/{tableId}/{fileName} {
+      // Any authenticated user (admin or staff) can upload and delete
+      allow write: if request.auth != null
+                   && request.resource.size < 10 * 1024 * 1024  // max 10 MB
+                   && request.resource.contentType.matches('image/.*');
+
+      // Public read — lets React Native display images without auth
+      allow read: if true;
+    }
+
+  }
+}
